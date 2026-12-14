@@ -1,0 +1,18 @@
+body { padding: 24px; font-family: sans-serif; }
+.toolbar { margin-bottom: 16px; display: flex; gap: 12px; align-items: center; }
+.panels { display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap; }
+.panel { width: 520px; }
+.panel h3 { margin-bottom: 4px; }
+.panel p { color: #666; margin-top: 0; }
+.measure { font-family: monospace; font-size: 12px; margin-top: 8px; }
+.measure .bad { color: #cf1322; font-weight: bold; }
+.measure .ok { color: #389e0d; font-weight: bold; }
+
+/*
+ * Common workaround to show the vertical scrollbar only when needed.
+ * nz-table hard-codes overflow-y: scroll on .ant-table-body (and on .ant-table-header)
+ * as an inline style, so the only way is to override it with !important.
+ */
+.scrollbar-auto .ant-table-body {
+  overflow-y: auto !important;
+}

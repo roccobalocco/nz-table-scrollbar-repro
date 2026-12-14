@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.angular/
+open-in-stackblitz.html

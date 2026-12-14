@@ -1,0 +1,29 @@
+{
+  "name": "nz-table-scroll-y-scrollbar-repro",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "architect demo:serve",
+    "build": "architect demo:build",
+    "ng": "ng"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.0.0",
+    "@angular/common": "^22.0.0",
+    "@angular/compiler": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "ng-zorro-antd": "22.2.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/architect-cli": "^0.2102.14",
+    "@angular/build": "^22.0.0",
+    "@angular/cli": "^22.0.0",
+    "@angular/compiler-cli": "^22.0.0",
+    "typescript": "~6.0.0"
+  }
+}

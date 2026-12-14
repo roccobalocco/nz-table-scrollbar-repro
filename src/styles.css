@@ -7,6 +7,7 @@ body { padding: 24px; font-family: sans-serif; }
 .measure { font-family: monospace; font-size: 12px; margin-top: 8px; }
 .measure .bad { color: #cf1322; font-weight: bold; }
 .measure .ok { color: #389e0d; font-weight: bold; }
+.measure .warn { color: #d48806; font-weight: bold; }
 
 /*
  * Common workaround to show the vertical scrollbar only when needed.

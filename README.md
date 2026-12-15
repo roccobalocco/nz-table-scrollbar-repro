@@ -2,7 +2,7 @@
 
 This branch runs the demo against **ng-zorro-antd built from the fork branch**
 [roccobalocco/ng-zorro-antd@feat/table-scrollbar-auto](https://github.com/roccobalocco/ng-zorro-antd/tree/feat/table-scrollbar-auto)
-(commit `c7fb528`), packed as `vendor/ng-zorro-antd-fork-c7fb528.tgz`.
+(commit `4692930`), packed as `vendor/ng-zorro-antd-fork-4692930.tgz`.
 
 - Bug on the released 22.2.1 (branch `main`): https://stackblitz.com/github/roccobalocco/nz-table-scrollbar-repro
 - Proposed fix (this branch): https://stackblitz.com/github/roccobalocco/nz-table-scrollbar-repro/tree/fix

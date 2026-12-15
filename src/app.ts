@@ -41,7 +41,7 @@ interface Measure {
     <p>
       ng-zorro-antd built from the fork branch
       <a href="https://github.com/roccobalocco/ng-zorro-antd/tree/feat/table-scrollbar-auto" target="_blank">roccobalocco/ng-zorro-antd&#64;feat/table-scrollbar-auto</a>
-      (commit c7fb528). The default behaviour is unchanged; the new opt-in <code>nzScrollbar="auto"</code> renders the
+      (commit 4692930). The default behaviour is unchanged; the new opt-in <code>nzScrollbar="auto"</code> renders the
       scrollbar and the header gutter only when the body overflows, without misaligned columns or an unexpected horizontal
       scrollbar.
     </p>

@@ -41,7 +41,7 @@ interface Measure {
     <p>
       ng-zorro-antd built from the fork branch
       <a href="https://github.com/roccobalocco/ng-zorro-antd/tree/feat/table-scrollbar-auto" target="_blank">roccobalocco/ng-zorro-antd&#64;feat/table-scrollbar-auto</a>
-      (commit ba22060 + the fix for the second review: mode and <code>nzWidthConfig</code> changed together). The default behaviour is unchanged; the new opt-in <code>nzScrollbar="auto"</code> renders the
+      (commit 14534cf: second review, mode and <code>nzWidthConfig</code> changed together, and <code>nzWidthConfig</code> changed at runtime). The default behaviour is unchanged; the new opt-in <code>nzScrollbar="auto"</code> renders the
       scrollbar and the header gutter only when the body overflows, without misaligned columns or an unexpected horizontal
       scrollbar.
     </p>
@@ -93,6 +93,12 @@ interface Measure {
       <button nz-button (click)="eScrollbar.set('always'); eWidthConfig.set([null, null])">'always' + [null, null]</button>
       <button nz-button (click)="eScrollbar.set('auto'); eWidthConfig.set([])">reset</button>
     </div>
+    <p class="e-desc">
+      Also try <code>[null, null]</code> then <code>['300px', null]</code> without reset: before the fix the flexible column
+      kept its old width and an 8px horizontal scrollbar appeared.
+    </p>
+    <div>
+    </div>
     <div class="panel panel-e">
       <nz-table
         #tableE
@@ -114,7 +120,7 @@ interface Measure {
           }
         </tbody>
       </nz-table>
-      <div class="measure" [innerHTML]="report(measures()[demos.length])"></div>
+      <div class="measure" [innerHTML]="report(measures()[demos.length], false)"></div>
     </div>
   `,
 })
@@ -185,9 +191,10 @@ export class App implements AfterViewChecked {
     };
   }
 
-  report(m: Measure | null | undefined): string {
+  /** `checkNeedless` is off for case E, where 'always' renders the scrollbar on purpose. */
+  report(m: Measure | null | undefined, checkNeedless = true): string {
     if (!m) return '';
-    const needless = !m.bodyOverflows && (m.bodyScrollbar > 0 || m.headerScrollbar > 0);
+    const needless = checkNeedless && !m.bodyOverflows && (m.bodyScrollbar > 0 || m.headerScrollbar > 0);
     const aligned = m.colDiffs.every((d) => d === 0);
     return [
       `body overflows vertically: ${m.bodyOverflows}`,

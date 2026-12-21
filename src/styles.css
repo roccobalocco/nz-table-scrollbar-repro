@@ -4,6 +4,8 @@ body { padding: 24px; font-family: sans-serif; }
 .panel { width: 520px; }
 .panel h3 { margin-bottom: 4px; }
 .panel p { color: #666; margin-top: 0; }
+.panel-e { width: 600px; margin-top: 8px; }
+.e-desc { color: #666; max-width: 900px; }
 .measure { font-family: monospace; font-size: 12px; margin-top: 8px; }
 .measure .bad { color: #cf1322; font-weight: bold; }
 .measure .ok { color: #389e0d; font-weight: bold; }

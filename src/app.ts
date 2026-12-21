@@ -41,7 +41,7 @@ interface Measure {
     <p>
       ng-zorro-antd built from the fork branch
       <a href="https://github.com/roccobalocco/ng-zorro-antd/tree/feat/table-scrollbar-auto" target="_blank">roccobalocco/ng-zorro-antd&#64;feat/table-scrollbar-auto</a>
-      (commit 4692930). The default behaviour is unchanged; the new opt-in <code>nzScrollbar="auto"</code> renders the
+      (commit ba22060 + the fix for the second review: mode and <code>nzWidthConfig</code> changed together). The default behaviour is unchanged; the new opt-in <code>nzScrollbar="auto"</code> renders the
       scrollbar and the header gutter only when the body overflows, without misaligned columns or an unexpected horizontal
       scrollbar.
     </p>
@@ -81,6 +81,41 @@ interface Measure {
         </div>
       }
     </div>
+
+    <h3>E. Review case: mode + nzWidthConfig changed in the same click</h3>
+    <p class="e-desc">
+      600px table, two automatic columns, 3 rows, <code>nzScrollbar="auto"</code>. The button sets
+      <code>nzScrollbar='always'</code> and <code>nzWidthConfig=['300px', null]</code> in one handler: the flexible
+      column must shrink to fit next to the gutter (no horizontal scrollbar).
+    </p>
+    <div class="toolbar">
+      <button nz-button nzType="primary" (click)="eScrollbar.set('always'); eWidthConfig.set(['300px', null])">'always' + ['300px', null]</button>
+      <button nz-button (click)="eScrollbar.set('always'); eWidthConfig.set([null, null])">'always' + [null, null]</button>
+      <button nz-button (click)="eScrollbar.set('auto'); eWidthConfig.set([])">reset</button>
+    </div>
+    <div class="panel panel-e">
+      <nz-table
+        #tableE
+        nzBordered
+        nzSize="small"
+        [nzData]="eRows"
+        [nzScroll]="{ y: '225px' }"
+        [nzScrollbar]="eScrollbar()"
+        [nzWidthConfig]="eWidthConfig()"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+      >
+        <thead>
+          <tr><th>Name</th><th>Address</th></tr>
+        </thead>
+        <tbody>
+          @for (row of tableE.data; track row.id) {
+            <tr><td>{{ row.name }}</td><td>{{ row.address }}</td></tr>
+          }
+        </tbody>
+      </nz-table>
+      <div class="measure" [innerHTML]="report(measures()[demos.length])"></div>
+    </div>
   `,
 })
 export class App implements AfterViewChecked {
@@ -89,6 +124,9 @@ export class App implements AfterViewChecked {
   readonly makeRows = makeRows;
   readonly rows = signal<Row[]>(makeRows(3));
   readonly measures = signal<(Measure | null)[]>([]);
+  readonly eRows = makeRows(3);
+  readonly eScrollbar = signal<NzTableScrollbar>('auto');
+  readonly eWidthConfig = signal<Array<string | null>>([]);
 
   readonly demos: Demo[] = [
     {
